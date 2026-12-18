@@ -242,13 +242,6 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
         </div>
 
         <div class="about-card">
-          <h3>关于本站</h3>
-          <p><strong>KUAIOJ 课件库</strong>收录信息学奥赛相关的课件资料，涵盖语言基础、数据结构与数学基础。</p>
-          <p>课件支持搜索与科目筛选，可在浏览器中直接播放。</p>
-          <p class="about-credit">本站由 <strong>蛋小蓝（lch）</strong> 制作与维护。</p>
-        </div>
-
-        <div class="about-card">
           <h3>关于本插件</h3>
           <p>在 VS Code 侧边栏中浏览题库、查看题面、提交代码和查看评测结果；代码在 VS Code 原生编辑器中以云端虚拟文档编辑，不读写本地代码文件。</p>
           <p class="about-meta">版本 ${this.version} · 官网 <button class="about-inline-link" type="button" data-action="openExternal" data-url="https://vscode-kuai.246644.xyz/">vscode-kuai.246644.xyz</button></p>

@@ -73,7 +73,7 @@
 
 - 展示作者 **蛋小蓝（lch）** 的头像与别名。
 - 使用各平台真实图标提供个人网站、KUAIOJ、洛谷、哔哩哔哩和 GitHub 入口。
-- 展示 KUAIOJ 课件库简介、插件版本与官网入口。
+- 展示插件版本与官网入口。
 - 相同信息也展示在官网的“关于作者与 KUAIOJ”区域。
 
 ### 7. 登录
@@ -100,7 +100,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.4.5.vsix --force
+code --install-extension kuaioj-vscode-0.4.6.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
