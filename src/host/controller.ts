@@ -21,6 +21,7 @@ import {
 import { isLanguage } from '../shared/languages';
 import { apiBase, errorMessage, HttpError } from './http';
 import { CodeWorkspace, CODE_SCHEME, parseCodeUri } from './codeWorkspace';
+import { buildSourceStamp, collectLocalNetworkInfo, fetchPublicIp, SourceStampInfo } from './sourceStamp';
 
 interface ProblemPickItem extends vscode.QuickPickItem {
   code?: string;
@@ -101,6 +102,7 @@ export class KuaiojController implements vscode.Disposable {
   private historyRequestSeq = 0;
   private readonly imageCache = new Map<string, string>();
   private imageQueue: Promise<void> = Promise.resolve();
+  private sourceStampCache?: { info: SourceStampInfo; expiresAt: number };
 
   constructor(
     private readonly context: vscode.ExtensionContext,
@@ -747,6 +749,18 @@ export class KuaiojController implements vscode.Disposable {
     }
   }
 
+  private async getSourceStampInfo(): Promise<SourceStampInfo> {
+    const now = Date.now();
+    if (this.sourceStampCache && this.sourceStampCache.expiresAt > now) {
+      return this.sourceStampCache.info;
+    }
+    const local = collectLocalNetworkInfo();
+    const publicIp = await fetchPublicIp();
+    const info: SourceStampInfo = { ...local, ...(publicIp ? { publicIp } : {}) };
+    this.sourceStampCache = { info, expiresAt: now + 10 * 60_000 };
+    return info;
+  }
+
   async submitCode(rawCode: string, rawLanguage: string): Promise<void> {
     if (this.submitting) return;
     if (!this.auth.isLoggedIn) {
@@ -792,8 +806,27 @@ export class KuaiojController implements vscode.Disposable {
     const problem = this.problemState.problem;
     if (language !== this.preferredLanguage) this.setPreferredLanguage(language);
 
-    const epoch = this.authEpoch;
     this.submitting = true;
+    let stampedCode: string;
+    try {
+      const stampInfo = await this.getSourceStampInfo();
+      stampedCode = buildSourceStamp(code, language, stampInfo);
+    } catch {
+      this.submitting = false;
+      this.view.post({ type: 'notice', level: 'error', message: '生成提交来源注释失败，请重试。' });
+      return;
+    }
+    if (stampedCode.length > MAX_CODE_LENGTH) {
+      this.submitting = false;
+      this.view.post({
+        type: 'notice',
+        level: 'error',
+        message: `加上来源注释后代码超过 100KB（当前 ${stampedCode.length} 字符）。`,
+      });
+      return;
+    }
+
+    const epoch = this.authEpoch;
     this.submissionState = { phase: 'submitting', startedAt: Date.now() };
     this.view.post({ type: 'submission', submission: this.submissionState, switchTab: true });
     this.updateStatusBar();
@@ -802,7 +835,7 @@ export class KuaiojController implements vscode.Disposable {
       const created = await this.submissionService.submit({
         problemId: problem.code,
         language,
-        code,
+        code: stampedCode,
         optimize: true,
       });
 

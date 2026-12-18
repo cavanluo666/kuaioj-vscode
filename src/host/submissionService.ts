@@ -7,6 +7,7 @@ import {
 } from '../shared/types';
 import { ApiClient } from './apiClient';
 import { HttpError } from './http';
+import { stripSourceStamp } from './sourceStamp';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -211,7 +212,9 @@ export class SubmissionService {
     if (!isRecord(raw) || typeof raw.code !== 'string' || !raw.code) return undefined;
     const language = asString(raw.language);
     if (!language) return undefined;
-    return { language, code: raw.code };
+    const code = stripSourceStamp(raw.code);
+    if (!code.trim()) return undefined;
+    return { language, code };
   }
 
   async listProblemSubmissions(
