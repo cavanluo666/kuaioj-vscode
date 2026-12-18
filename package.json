@@ -1,8 +1,8 @@
 {
   "name": "kuaioj-vscode",
   "displayName": "酷爱OJ",
-  "description": "在 VS Code 侧边栏中使用酷爱OJ：题库搜索、题面、评测与提交记录；代码在 VS Code 原生编辑器中以云端虚拟文档编辑。",
-  "version": "0.2.0",
+  "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录，代码使用 VS Code 原生编辑器与云端虚拟文档。",
+  "version": "0.3.0",
   "publisher": "cavan",
   "license": "GPL-3.0-only",
   "engines": {
@@ -34,7 +34,7 @@
         {
           "id": "kuaioj",
           "title": "酷爱OJ",
-          "icon": "media/kuaioj.png"
+          "icon": "media/icon-64.png"
         }
       ]
     },
@@ -165,5 +165,5 @@
   "bugs": {
     "url": "https://github.com/cavanluo666/kuaioj-vscode/issues"
   },
-  "homepage": "https://github.com/cavanluo666/kuaioj-vscode#readme"
+  "homepage": "https://cavanluo666.github.io/kuaioj-vscode/"
 }

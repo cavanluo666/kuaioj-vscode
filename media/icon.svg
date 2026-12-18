@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338ca"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="clip"><rect x="8" y="8" width="240" height="240" rx="56"/></clipPath>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <circle cx="66" cy="52" r="76" fill="#ffffff" opacity="0.09"/>
+    <circle cx="222" cy="42" r="42" fill="#ffffff" opacity="0.08"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <circle cx="102" cy="123" r="38" fill="url(#cloud)"/>
+    <circle cx="143" cy="101" r="49" fill="url(#cloud)"/>
+    <circle cx="182" cy="126" r="36" fill="url(#cloud)"/>
+    <rect x="64" y="115" width="154" height="70" rx="35" fill="url(#cloud)"/>
+  </g>
+
+  <g fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 119 L87 142 L110 165"/>
+    <path d="M156 119 L179 142 L156 165"/>
+    <path d="M141 111 L127 173"/>
+  </g>
+
+  <circle cx="198" cy="197" r="30" fill="#22c55e" stroke="#0e7490" stroke-width="6"/>
+  <path d="M184 197 L194 207 L213 185" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

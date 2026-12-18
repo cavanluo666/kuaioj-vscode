@@ -45,7 +45,6 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
   constructor(
     private readonly extensionUri: vscode.Uri,
     private readonly serverUrl: string,
-    private readonly version = '0.2.0',
   ) {}
 
   setMessageHandler(handler: MessageHandler): void {
@@ -122,7 +121,6 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
     const appCss = webview.asWebviewUri(vscode.Uri.joinPath(media, 'oj.css'));
     const script = webview.asWebviewUri(vscode.Uri.joinPath(dist, 'webview.js'));
     const logo = webview.asWebviewUri(vscode.Uri.joinPath(media, 'kuaioj.png'));
-    const avatar = webview.asWebviewUri(vscode.Uri.joinPath(media, 'about-avatar.png'));
     const origin = originOf(this.serverUrl);
     const csp = [
       "default-src 'none'",
@@ -161,7 +159,6 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
       <button id="tab-statement" class="tab" type="button" role="tab" aria-selected="false" data-tab="statement">题面</button>
       <button id="tab-result" class="tab" type="button" role="tab" aria-selected="false" data-tab="result">结果 <span id="result-pill" class="result-pill" hidden></span></button>
       <button id="tab-history" class="tab" type="button" role="tab" aria-selected="false" data-tab="history">记录</button>
-      <button id="tab-about" class="tab" type="button" role="tab" aria-selected="false" data-tab="about">关于</button>
     </nav>
 
     <main class="content">
@@ -203,55 +200,6 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
         <div id="history-content"></div>
       </section>
 
-      <section id="pane-about" class="pane" role="tabpanel" aria-labelledby="tab-about">
-        <div class="about-profile">
-          <img class="about-avatar" src="${avatar}" alt="蛋小蓝头像">
-          <div class="about-profile-name">蛋小蓝</div>
-          <div class="about-profile-alias"><code>lch</code></div>
-        </div>
-
-        <div class="about-section-title">友情链接</div>
-        <div class="about-links">
-          <button class="about-link" type="button" data-action="openExternal" data-url="https://246644.xyz">
-            <span class="about-link-badge about-badge-web">网</span>
-            <span class="about-link-text"><span class="about-link-title">个人网站</span><span class="about-link-desc">246644.xyz</span></span>
-            <span class="about-link-arrow">↗</span>
-          </button>
-          <button class="about-link" type="button" data-action="openExternal" data-url="https://kuaioj.com/users/cavan">
-            <span class="about-link-badge about-link-badge-img"><img src="${logo}" alt="KUAIOJ"></span>
-            <span class="about-link-text"><span class="about-link-title">KUAIOJ</span><span class="about-link-desc">kuaioj.com/users/cavan</span></span>
-            <span class="about-link-arrow">↗</span>
-          </button>
-          <button class="about-link" type="button" data-action="openExternal" data-url="https://www.luogu.com.cn/user/1850520">
-            <span class="about-link-badge about-badge-lg">洛</span>
-            <span class="about-link-text"><span class="about-link-title">洛谷</span><span class="about-link-desc">luogu.com.cn/user/1850520</span></span>
-            <span class="about-link-arrow">↗</span>
-          </button>
-          <button class="about-link" type="button" data-action="openExternal" data-url="https://space.bilibili.com/3493095616284680">
-            <span class="about-link-badge about-badge-bili">B</span>
-            <span class="about-link-text"><span class="about-link-title">哔哩哔哩</span><span class="about-link-desc">space.bilibili.com/3493095616284680</span></span>
-            <span class="about-link-arrow">↗</span>
-          </button>
-          <button class="about-link" type="button" data-action="openExternal" data-url="https://github.com/cavanluo666">
-            <span class="about-link-badge about-badge-gh">GH</span>
-            <span class="about-link-text"><span class="about-link-title">GitHub</span><span class="about-link-desc">github.com/cavanluo666</span></span>
-            <span class="about-link-arrow">↗</span>
-          </button>
-        </div>
-
-        <div class="about-card">
-          <h3>关于本站</h3>
-          <p><strong>KUAIOJ 课件库</strong>收录信息学奥赛相关的课件资料，涵盖语言基础、数据结构与数学基础。</p>
-          <p>课件支持搜索与科目筛选，可在浏览器中直接播放。</p>
-          <p class="about-credit">本站由 <strong>蛋小蓝（lch）</strong> 制作与维护。</p>
-        </div>
-
-        <div class="about-card">
-          <h3>关于本插件</h3>
-          <p>在 VS Code 侧边栏中浏览题库、查看题面、提交代码和查看评测结果；代码在 VS Code 原生编辑器中以云端虚拟文档编辑，不读写本地代码文件。</p>
-          <p class="about-meta">版本 ${this.version} · <button class="about-inline-link" type="button" data-action="openExternal" data-url="https://kuaioj.com">kuaioj.com</button></p>
-        </div>
-      </section>
     </main>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

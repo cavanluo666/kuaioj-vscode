@@ -2,15 +2,16 @@
 
 在 VS Code 侧边栏里完成 **搜题库 → 看题面 → 写云端代码 → 提交评测 → 看结果与提交记录** 的刷题流程；代码编辑使用 VS Code 原生编辑器，不使用本地文件。
 
-插件图标使用 KUAIOJ 真实图标；应用内“关于”页签的信息来自 [kuaioj.246644.xyz/about](https://kuaioj.246644.xyz/about)。项目使用 **GPLv3** 许可证。
+本插件使用我们自己的原创图标；界面中的站点标识仍使用 KUAIOJ 真实图标。插件内不再放“关于”页，作者、平台入口与站点简介统一移到[官网](https://cavanluo666.github.io/kuaioj-vscode/#about)。项目使用 **GPLv3** 许可证。
 
 - 站点：[kuaioj.com](https://kuaioj.com)
+- 官网：[cavanluo666.github.io/kuaioj-vscode](https://cavanluo666.github.io/kuaioj-vscode/)
 - 扩展 ID：`cavan.kuaioj-vscode`
 - 最低 VS Code 版本：1.90
 
 ## 界面设计
 
-- **题库与题面在侧边栏**：点击活动栏的“酷爱OJ”图标，直接在侧边栏打开“题库 / 题面 / 结果 / 记录 / 关于”五个页签。终端面板最大化时也不会挤压题库和题面。
+- **题库与题面在侧边栏**：点击活动栏的“酷爱OJ”图标，直接在侧边栏打开“题库 / 题面 / 结果 / 记录”四个页签。终端面板最大化时也不会挤压题库和题面。
 - **代码在 VS Code 原生编辑器**：打开题目时，会在编辑器区域打开一个“云端代码”虚拟文档（scheme 为 `kuaioj:`，例如 `kuaioj://A1000/cpp17/Main.cpp`）。它不读写本地磁盘，语法高亮、查找、撤销、格式化等全部使用 VS Code 原生能力。
 - **代码数据来自酷爱OJ**：打开题目时通过站点 `/api/submissions/latest-code` 读取最近一次提交的代码作为初始内容；没有最近提交时使用语言模板。
 
@@ -58,14 +59,7 @@
 - 点击某条记录可以查看对应提交详情；如果记录还在评测中，会继续低频查询直到出结果。
 - 提交成功后下一次打开“记录”页签会重新加载。
 
-### 6. 关于（侧边栏“关于”页签）
-
-- 展示作者 **蛋小蓝（lch）** 的头像与别名。
-- 提供个人网站、KUAIOJ、洛谷、哔哩哔哩和 GitHub 的入口。
-- 展示 KUAIOJ 课件库简介及本插件说明。
-- 内容来源：[kuaioj.246644.xyz/about](https://kuaioj.246644.xyz/about)。
-
-### 7. 登录
+### 6. 登录
 
 - 插件内登录页带滑动验证码；按站点当前登录流程人工拖动拼图完成验证。
 - 密码只用于本次登录请求，不保存。
@@ -79,7 +73,7 @@
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.2.0.vsix --force
+code --install-extension kuaioj-vscode-0.3.0.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
@@ -133,10 +127,17 @@ npm run build
 
 本项目采用 **GNU General Public License v3.0（GPLv3）**，SPDX 标识：`GPL-3.0-only`。完整条款见 [LICENSE](LICENSE)。
 
+## 官网
+
+官网地址：<https://cavanluo666.github.io/kuaioj-vscode/>，源码在 `docs/` 目录。
+
+官网包含功能说明、界面预览、安装步骤，以及从插件迁移出去的作者与 KUAIOJ 信息；个人网站、KUAIOJ、洛谷、哔哩哔哩和 GitHub 入口使用各平台真实图标。
+
 ## 已知边界
 
 - 已接通题库（分页/名称搜索）、题面、云代码原生编辑器、提交、评测结果与提交记录。
 - 站点外围模块（比赛、题单、团队、专栏、站内信、个人中心、排行榜等）尚未接入。
+- 插件内“关于”页已移除，作者与平台信息见官网。
 - 只展示站点返回的评测信息；站点不返回逐测试点详情时不会编造数据。
 - 交互题或纯图片题如果没有 Markdown 题面，会给出“在浏览器中打开”的提示。
 - 会话内草稿只保存在扩展宿主内存和虚拟文件系统里；VS Code 重载后会重新从站点读取最近一次提交代码。
@@ -166,13 +167,14 @@ src/
     poller.ts                      评测轮询
   shared/                          共享类型、语言映射
   views/
-    ojViewProvider.ts              侧边栏视图（题库/题面/结果/记录/关于）
+    ojViewProvider.ts              侧边栏视图（题库/题面/结果/记录）
     loginPanel.ts                  滑块登录面板
   webview/
     main.ts                        侧边栏页面脚本
     login.ts                       登录滑块脚本
     markdown.ts                    Markdown + KaTeX + DOMPurify 渲染
-media/                             样式与活动栏图标
+media/                             样式、原创插件图标与 KUAIOJ 站点标识
+docs/                              官网静态站点（GitHub Pages）
 test/                              单元测试
 DESIGN.md                          设计稿
 ```

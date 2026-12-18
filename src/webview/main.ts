@@ -16,7 +16,7 @@ declare function acquireVsCodeApi(): { postMessage(message: unknown): void };
 
 const vscode = acquireVsCodeApi();
 
-type Tab = 'bank' | 'statement' | 'result' | 'history' | 'about';
+type Tab = 'bank' | 'statement' | 'result' | 'history';
 type Tone = 'ok' | 'bad' | 'warn' | 'info' | 'muted';
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -56,7 +56,6 @@ const paneBank = byId<HTMLElement>('pane-bank');
 const paneStatement = byId<HTMLElement>('pane-statement');
 const paneResult = byId<HTMLElement>('pane-result');
 const paneHistory = byId<HTMLElement>('pane-history');
-const paneAbout = byId<HTMLElement>('pane-about');
 const statementContent = byId<HTMLElement>('statement-content');
 const resultContent = byId<HTMLElement>('result-content');
 const historyContent = byId<HTMLElement>('history-content');
@@ -92,7 +91,6 @@ function setTab(tab: Tab): void {
   paneStatement.classList.toggle('active', tab === 'statement');
   paneResult.classList.toggle('active', tab === 'result');
   paneHistory.classList.toggle('active', tab === 'history');
-  paneAbout.classList.toggle('active', tab === 'about');
   if (tab === 'bank') ensureBankLoaded();
   if (tab === 'history') ensureHistoryLoaded();
 }

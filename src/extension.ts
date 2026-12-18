@@ -6,8 +6,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel('酷爱OJ');
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
   const serverUrl = normalizeServerUrl(vscode.workspace.getConfiguration('kuaioj').get<string>('serverUrl'));
-  const extensionVersion = String(context.extension.packageJSON.version || '0.2.0');
-  const view = new OJViewProvider(context.extensionUri, serverUrl, extensionVersion);
+  const view = new OJViewProvider(context.extensionUri, serverUrl);
 
   context.subscriptions.push(
     output,

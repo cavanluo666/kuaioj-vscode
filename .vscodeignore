@@ -10,3 +10,4 @@ package-lock.json
 DESIGN.md
 .gitignore
 test-results/**
+docs/**
