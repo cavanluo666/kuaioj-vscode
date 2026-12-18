@@ -2,7 +2,7 @@
   "name": "kuaioj-vscode",
   "displayName": "酷爱OJ",
   "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录，代码使用 VS Code 原生编辑器与云端虚拟文档。",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "cavan",
   "license": "GPL-3.0-only",
   "engines": {
@@ -165,5 +165,5 @@
   "bugs": {
     "url": "https://github.com/cavanluo666/kuaioj-vscode/issues"
   },
-  "homepage": "https://cavanluo666.github.io/kuaioj-vscode/"
+  "homepage": "https://vscode-kuai.246644.xyz/"
 }
