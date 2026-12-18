@@ -61,6 +61,7 @@
 - 每次提交时，只在发送给酷爱OJ的请求代码头部加入一条中文来源注释，写明通过酷爱OJ VS Code 插件提交，并附上官网页 `https://vscode-kuai.246644.xyz/`。注释不包含 IP、MAC 或任何网络信息。
 - 这条注释不会写回 VS Code 编辑器、`kuaioj:` 虚拟云文档或代码草稿，IDE 中始终只看到原始代码。
 - 再次读取站点 `latest-code` 时会自动剥离这条注释（包括旧版本带 IP/MAC 的注释）；再次提交前也会先剥离旧注释再加新注释，因此不会重复累加。
+- 新格式来源注释末尾带零宽不可见标记（U+200B、U+200C、U+200D、U+2060）；剥离时以该标记识别，普通注释即使文字相似也不会被误删。旧版无标记的精确来源格式仅用于兼容清理历史提交。
 
 ### 5. 提交记录（侧边栏“记录”页签）
 
@@ -99,7 +100,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.4.4.vsix --force
+code --install-extension kuaioj-vscode-0.4.5.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。

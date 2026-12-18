@@ -1,33 +1,53 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildSourceStamp, SOURCE_STAMP_WEBSITE, stripSourceStamp } from '../src/host/sourceStamp';
+import {
+  buildSourceStamp,
+  SOURCE_STAMP_MARKER,
+  SOURCE_STAMP_WEBSITE,
+  stripSourceStamp,
+} from '../src/host/sourceStamp';
 import { SubmissionService } from '../src/host/submissionService';
 import { ApiClient } from '../src/host/apiClient';
 
 describe('提交来源注释', () => {
-  it('C++ 只添加中文插件来源与官网，不包含 IP / MAC', () => {
+  it('C++ 只添加中文插件来源、官网与不可见标记，不包含 IP / MAC', () => {
     const code = '#include <iostream>\nint main() { return 0; }\n';
     const stamped = buildSourceStamp(code, 'C++17');
     const lines = stamped.split('\n');
 
-    expect(lines[0]).toBe(`// 本代码通过酷爱OJ VS Code 插件提交 - 官网: ${SOURCE_STAMP_WEBSITE}`);
+    expect(lines[0]).toBe(
+      `// 本代码通过酷爱OJ VS Code 插件提交 - 官网: ${SOURCE_STAMP_WEBSITE}${SOURCE_STAMP_MARKER}`,
+    );
+    expect(lines[0].endsWith(SOURCE_STAMP_MARKER)).toBe(true);
     expect(lines[1]).toBe('#include <iostream>');
     expect(stamped).not.toMatch(/\bIP\b|MAC|ipify|\d+\.\d+\.\d+\.\d+/);
     expect(stamped.endsWith(code)).toBe(true);
   });
 
-  it('Python3 使用 # 注释', () => {
+  it('Python3 使用 # 注释并带同一不可见标记', () => {
     const stamped = buildSourceStamp('print(1)\n', 'Python3');
-    expect(stamped).toBe(`# 本代码通过酷爱OJ VS Code 插件提交 - 官网: ${SOURCE_STAMP_WEBSITE}\nprint(1)\n`);
+    expect(stamped).toBe(
+      `# 本代码通过酷爱OJ VS Code 插件提交 - 官网: ${SOURCE_STAMP_WEBSITE}${SOURCE_STAMP_MARKER}\nprint(1)\n`,
+    );
   });
 
-  it('stripSourceStamp 能剥掉新格式来源注释并保留代码', () => {
+  it('stripSourceStamp 能剥掉带标记的新版来源注释并保留代码', () => {
     const cpp = 'int main() { return 0; }\n';
     const py = 'print(1)\n';
     expect(stripSourceStamp(buildSourceStamp(cpp, 'C++17'))).toBe(cpp);
     expect(stripSourceStamp(buildSourceStamp(py, 'Python3'))).toBe(py);
   });
 
-  it('兼容旧版带 IP / MAC 的来源注释', () => {
+  it('普通注释即使文字相似，只要没有不可见标记就保留', () => {
+    const lookalike = [
+      '// 本代码通过酷爱OJ VS Code 插件提交 - 官网: https://vscode-kuai.246644.xyz/ 这是用户自己的注释',
+      '// 本代码通过酷爱OJ VS Code 插件提交 - 官网: https://example.com/',
+      'int main() {}',
+      '',
+    ].join('\n');
+    expect(stripSourceStamp(lookalike)).toBe(lookalike);
+  });
+
+  it('兼容旧版无标记的精确来源注释与 IP / MAC 行，用于清理历史提交', () => {
     const legacy = [
       '// 本代码通过酷爱OJ VS Code 插件提交 - 官网: https://vscode-kuai.246644.xyz/',
       '// IP: 203.0.113.10 (公网); 192.168.1.25 (本机) | MAC: aa:bb:cc:dd:ee:ff',
@@ -42,6 +62,7 @@ describe('提交来源注释', () => {
     const first = buildSourceStamp(cpp, 'C++17');
     const second = buildSourceStamp(first, 'C++17');
     expect(second.match(/本代码通过酷爱OJ/g)).toHaveLength(1);
+    expect(second.match(new RegExp(SOURCE_STAMP_MARKER, 'g'))).toHaveLength(1);
     expect(stripSourceStamp(second)).toBe(cpp);
   });
 
