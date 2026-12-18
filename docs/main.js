@@ -64,7 +64,7 @@
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
-      var command = 'code --install-extension kuaioj-vscode-0.4.1.vsix';
+      var command = 'code --install-extension cavanluo.kuaioj-vscode';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(command).then(function () {
           copyBtn.textContent = '已复制';

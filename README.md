@@ -5,6 +5,7 @@
 本插件使用我们自己的原创图标；界面中的站点标识仍使用 KUAIOJ 真实图标。插件内“关于”页签与[官网](https://vscode-kuai.246644.xyz/#about)同步展示作者、站点和平台入口，并使用各平台真实图标。项目使用 **GPLv3** 许可证，源码同时托管在 GitHub 和 Gitee。
 
 - 站点：[kuaioj.com](https://kuaioj.com)
+- VS Code Marketplace：[cavanluo.kuaioj-vscode](https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode)
 - 官网：[vscode-kuai.246644.xyz](https://vscode-kuai.246644.xyz/)
 - GitHub 仓库：[cavanluo666/kuaioj-vscode](https://github.com/cavanluo666/kuaioj-vscode)
 - Gitee 镜像：[cavanlch/kuaioj-vscode](https://gitee.com/cavanlch/kuaioj-vscode)
@@ -77,7 +78,17 @@
 
 ## 安装
 
-### 使用 VSIX
+### 从 Marketplace 安装
+
+在 VS Code 扩展面板搜索 **酷爱OJ** 并点击安装，或在终端执行：
+
+```bash
+code --install-extension cavanluo.kuaioj-vscode
+```
+
+Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode>
+
+### 手动安装 VSIX
 
 ```bash
 npm install

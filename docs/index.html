@@ -48,15 +48,16 @@
           <h1>把酷爱OJ，<br><span class="grad">装进你的 VS Code</span></h1>
           <p class="lead">侧边栏刷题，原生编辑器写云代码。题库搜索、题面、提交、评测、提交记录，一条链路都在 VS Code 里完成。</p>
           <div class="hero-actions">
-            <a class="btn primary" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.1/kuaioj-vscode-0.4.1.vsix" target="_blank" rel="noopener">
+            <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              下载 VSIX
+              从 Marketplace 安装
             </a>
+            <a class="btn ghost" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.1/kuaioj-vscode-0.4.1.vsix" target="_blank" rel="noopener">下载 VSIX</a>
             <a class="btn ghost" href="https://github.com/cavanluo666/kuaioj-vscode" target="_blank" rel="noopener">GitHub 源码</a>
             <a class="btn ghost" href="https://gitee.com/cavanlch/kuaioj-vscode" target="_blank" rel="noopener">Gitee 镜像</a>
           </div>
           <div class="install-box">
-            <code><span class="prompt">$</span> code --install-extension kuaioj-vscode-0.4.1.vsix</code>
+            <code><span class="prompt">$</span> code --install-extension cavanluo.kuaioj-vscode</code>
             <button class="copy-btn" id="copy-install" type="button" aria-label="复制安装命令">复制</button>
           </div>
           <ul class="chips" aria-label="特性">
@@ -182,17 +183,20 @@
         <div class="section-head">
           <span class="eyebrow">INSTALL</span>
           <h2>三步开始刷题</h2>
-          <p>需要 VS Code 1.90 或更高版本。插件使用 GPLv3 开源，欢迎审查、修改与分发。<strong>当前未上架 VS Code Marketplace</strong>，请从 GitHub Release 下载 <code>.vsix</code> 安装。</p>
+          <p>已上架 <strong>VS Code Marketplace</strong>，可在 VS Code 扩展面板直接搜索“酷爱OJ”安装，也可以从 GitHub Release 下载 <code>.vsix</code> 手动安装。需要 VS Code 1.90 或更高版本，使用 GPLv3 开源。</p>
         </div>
         <div class="install-grid">
           <div class="install-steps">
-            <div class="step"><span>1</span><div><h3>下载安装包</h3><p>从 GitHub Release 下载最新的 <code>.vsix</code> 文件。尚未上架 VS Code 商店，无法在扩展面板直接搜索安装。</p><a class="text-link" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.1/kuaioj-vscode-0.4.1.vsix" target="_blank" rel="noopener">下载 kuaioj-vscode-0.4.1.vsix →</a></div></div>
-            <div class="step"><span>2</span><div><h3>安装到 VS Code</h3><p>在扩展面板右上角选择 <strong>Install from VSIX...</strong>，或在终端执行右侧命令。安装后重新加载窗口。</p></div></div>
+            <div class="step"><span>1</span><div><h3>从 Marketplace 安装</h3><p>打开 VS Code 扩展面板，搜索 <strong>酷爱OJ</strong> 并点击安装；也可以执行右侧命令，或前往 Marketplace 页面。</p><a class="text-link" href="https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode" target="_blank" rel="noopener">在 Marketplace 查看 →</a></div></div>
+            <div class="step"><span>2</span><div><h3>或手动安装 VSIX</h3><p>从 GitHub Release 下载最新的 <code>.vsix</code>，在扩展面板右上角选择 <strong>Install from VSIX...</strong> 手动安装。</p><a class="text-link" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.1/kuaioj-vscode-0.4.1.vsix" target="_blank" rel="noopener">下载 kuaioj-vscode-0.4.1.vsix →</a></div></div>
             <div class="step"><span>3</span><div><h3>打开酷爱OJ</h3><p>点击活动栏的“酷爱OJ”图标，登录账号，在“题库”中搜索并打开题目。</p></div></div>
           </div>
           <div class="code-card">
             <div class="code-card-head"><span>终端 · 安装</span><span class="code-dots"><i></i><i></i><i></i></span></div>
-            <pre><code><span class="c-dim"># 下载后安装 VSIX</span>
+            <pre><code><span class="c-dim"># 从 VS Code Marketplace 安装</span>
+code --install-extension cavanluo.kuaioj-vscode
+
+<span class="c-dim"># 或手动安装下载好的 VSIX</span>
 code --install-extension kuaioj-vscode-0.4.1.vsix
 
 <span class="c-dim"># 从源码构建</span>
@@ -200,7 +204,7 @@ git clone https://github.com/cavanluo666/kuaioj-vscode.git
 cd kuaioj-vscode
 npm install
 npm run package</code></pre>
-            <div class="code-card-foot">插件目前只通过 GitHub Release 分发。安装后可在 VS Code 扩展面板的“已安装”分组中看到，商店里搜不到。</div>
+            <div class="code-card-foot">Marketplace 扩展 ID：<code>cavanluo.kuaioj-vscode</code>。也可以从 GitHub Release 下载 VSIX 手动安装；安装后可在 VS Code 扩展面板的“已安装”分组中看到。</div>
           </div>
         </div>
       </div>
@@ -261,6 +265,7 @@ npm run package</code></pre>
       <div class="footer-links">
         <a href="https://github.com/cavanluo666/kuaioj-vscode" target="_blank" rel="noopener">GitHub</a>
         <a href="https://gitee.com/cavanlch/kuaioj-vscode" target="_blank" rel="noopener">Gitee 镜像</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode" target="_blank" rel="noopener">Marketplace</a>
         <a href="https://github.com/cavanluo666/kuaioj-vscode/releases" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/cavanluo666/kuaioj-vscode/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3</a>
 <a href="#about">关于作者</a>
