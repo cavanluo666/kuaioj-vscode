@@ -2,7 +2,7 @@
 
 在 VS Code 侧边栏里完成 **搜题库 → 看题面 → 写云端代码 → 提交评测 → 看结果与提交记录** 的刷题流程；代码编辑使用 VS Code 原生编辑器，云端代码会写入本地临时目录，方便直接编译、运行和调试，退出登录时清理。
 
-本插件使用我们自己的原创图标；界面中的站点标识仍使用 KUAIOJ 真实图标。插件内“关于”页签与[官网](https://vscode-kuai.246644.xyz/#about)同步展示作者、站点和平台入口，并使用各平台真实图标。项目使用 **GPLv3** 许可证，源码同时托管在 GitHub 和 Gitee。
+本插件使用原创图标；界面中的站点标识使用 KUAIOJ 真实图标。插件内“关于”页签与[官网](https://vscode-kuai.246644.xyz/#about)同步展示作者、站点和平台入口，并使用各平台真实图标。项目使用 **GPLv3** 许可证，源码托管在 GitHub 和 Gitee。
 
 - 站点：[kuaioj.com](https://kuaioj.com)
 - VS Code Marketplace：[cavanluo.kuaioj-vscode](https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode)
@@ -86,13 +86,12 @@
 - 访问令牌保存在 VS Code `SecretStorage`，到期前自动刷新。
 - 登录失效时会关闭并清空云代码页签，回到未登录状态，避免不同账号共用草稿。
 
-### 8. 新建 C++ 文件（整合原“新建 C++ 文件”插件）
+### 8. 新建 C++ 文件
 
 - `文件 → 新建文件…` 菜单新增 **C++ 源文件 (.cpp)** 与 **C++ 头文件 (.hpp)**，创建未保存文档，`Ctrl+S` 时自动建议扩展名。
 - 资源管理器右键文件夹，可执行 **新建 C++ 源文件（保存到文件夹）** / **新建 C++ 头文件（保存到文件夹）**，输入文件名后直接落盘。
 - 源文件模板使用 `#include <iostream>` 的 Hello World，光标定位到 `std::cout` 所在行；头文件模板自动生成 `#ifndef / #define / #endif` 保护宏。
 - 文件名检查：源文件要求 `.cpp / .cc / .cxx`，头文件要求 `.hpp / .h / .hh`，并且不允许路径分隔符；已存在同名文件时可选择“打开它”。
-- 原 `local.new-cpp-file` 扩展的功能已经全部并入本插件，可以从扩展面板卸载旧扩展，避免菜单重复。
 
 ## 安装
 
