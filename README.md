@@ -93,7 +93,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.4.1.vsix --force
+code --install-extension kuaioj-vscode-0.4.2.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
