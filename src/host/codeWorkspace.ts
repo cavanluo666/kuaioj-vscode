@@ -1,8 +1,11 @@
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
 import * as vscode from 'vscode';
 import { Language, LatestCode } from '../shared/types';
 import { isLanguage } from '../shared/languages';
 
-export const CODE_SCHEME = 'kuaioj';
+export const CLOUD_EDITOR_CONTEXT = 'kuaioj.cloudEditor';
 
 const LANGUAGE_SLUGS: Record<Language, string> = {
   'C++14': 'cpp14',
@@ -36,22 +39,17 @@ export function languageFromSlug(slug: string): Language | undefined {
   return undefined;
 }
 
-export function codeUriFor(problemCode: string, language: Language): vscode.Uri {
-  return vscode.Uri.from({
-    scheme: CODE_SCHEME,
-    path: '/' + problemCode + '/' + LANGUAGE_SLUGS[language] + '/' + LANGUAGE_FILES[language],
-  });
+/** 题号会进入本地路径，编码后避免路径分隔符与 . / .. 等特殊名称。 */
+function encodeProblemSegment(code: string): string {
+  return encodeURIComponent(code).replace(/[!'()*.]/g, (ch) => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
 }
 
-export function parseCodeUri(uri: vscode.Uri): { code: string; language: Language } | undefined {
-  if (uri.scheme !== CODE_SCHEME) return undefined;
-  const parts = uri.path.split('/').filter(Boolean);
-  if (parts.length !== 3) return undefined;
-  const [code, slug, fileName] = parts;
-  const language = languageFromSlug(slug);
-  if (!language) return undefined;
-  if (fileName !== LANGUAGE_FILES[language]) return undefined;
-  return { code, language };
+function decodeProblemSegment(segment: string): string | undefined {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return undefined;
+  }
 }
 
 export function codeTemplate(language: Language): string {
@@ -86,154 +84,64 @@ export function codeTemplate(language: Language): string {
   ].join('\n');
 }
 
-interface MemoryFile {
-  data: Uint8Array;
-  ctime: number;
-  mtime: number;
-}
-
-class MemoryFileSystem implements vscode.FileSystemProvider, vscode.Disposable {
-  private readonly files = new Map<string, MemoryFile>();
-  private readonly emitter = new vscode.EventEmitter<vscode.FileChangeEvent[]>();
-  readonly onDidChangeFile = this.emitter.event;
-
-  watch(): vscode.Disposable {
-    return new vscode.Disposable(() => undefined);
-  }
-
-  private fire(type: vscode.FileChangeType, uri: vscode.Uri): void {
-    this.emitter.fire([{ type, uri }]);
-  }
-
-  private directoryChildren(directoryPath: string): Map<string, vscode.FileType> {
-    const prefix = directoryPath.endsWith('/') ? directoryPath : `${directoryPath}/`;
-    const result = new Map<string, vscode.FileType>();
-    for (const path of this.files.keys()) {
-      if (!path.startsWith(prefix)) continue;
-      const rest = path.slice(prefix.length);
-      const slash = rest.indexOf('/');
-      if (slash < 0) result.set(rest, vscode.FileType.File);
-      else {
-        const name = rest.slice(0, slash);
-        if (!result.has(name)) result.set(name, vscode.FileType.Directory);
-      }
-    }
-    return result;
-  }
-
-  stat(uri: vscode.Uri): vscode.FileStat {
-    const file = this.files.get(uri.path);
-    if (file) {
-      return {
-        type: vscode.FileType.File,
-        ctime: file.ctime,
-        mtime: file.mtime,
-        size: file.data.byteLength,
-      };
-    }
-    if (this.directoryChildren(uri.path).size) {
-      return { type: vscode.FileType.Directory, ctime: 0, mtime: 0, size: 0 };
-    }
-    throw vscode.FileSystemError.FileNotFound(uri);
-  }
-
-  readDirectory(uri: vscode.Uri): [string, vscode.FileType][] {
-    return [...this.directoryChildren(uri.path).entries()];
-  }
-
-  createDirectory(uri: vscode.Uri): void {
-    const existing = this.files.get(uri.path);
-    if (existing) throw vscode.FileSystemError.FileExists(uri);
-  }
-
-  readFile(uri: vscode.Uri): Uint8Array {
-    const file = this.files.get(uri.path);
-    if (!file) throw vscode.FileSystemError.FileNotFound(uri);
-    return file.data;
-  }
-
-  writeFile(uri: vscode.Uri, content: Uint8Array, options: { create: boolean; overwrite: boolean }): void {
-    const existing = this.files.get(uri.path);
-    if (!existing && !options.create) throw vscode.FileSystemError.FileNotFound(uri);
-    if (existing && options.create && !options.overwrite) throw vscode.FileSystemError.FileExists(uri);
-    const now = Date.now();
-    this.files.set(uri.path, {
-      data: new Uint8Array(content),
-      ctime: existing?.ctime ?? now,
-      mtime: now,
-    });
-    this.fire(existing ? vscode.FileChangeType.Changed : vscode.FileChangeType.Created, uri);
-  }
-
-  delete(uri: vscode.Uri): void {
-    if (!this.files.delete(uri.path)) throw vscode.FileSystemError.FileNotFound(uri);
-    this.fire(vscode.FileChangeType.Deleted, uri);
-  }
-
-  rename(oldUri: vscode.Uri, newUri: vscode.Uri, options: { overwrite: boolean }): void {
-    const file = this.files.get(oldUri.path);
-    if (!file) throw vscode.FileSystemError.FileNotFound(oldUri);
-    if (this.files.has(newUri.path) && !options.overwrite) {
-      throw vscode.FileSystemError.FileExists(newUri);
-    }
-    this.files.set(newUri.path, file);
-    this.files.delete(oldUri.path);
-    this.fire(vscode.FileChangeType.Deleted, oldUri);
-    this.fire(vscode.FileChangeType.Created, newUri);
-  }
-
-  has(path: string): boolean {
-    return this.files.has(path);
-  }
-
-  getText(uri: vscode.Uri): string | undefined {
-    const file = this.files.get(uri.path);
-    if (!file) return undefined;
-    return new TextDecoder().decode(file.data);
-  }
-
-  setText(uri: vscode.Uri, text: string): void {
-    const data = new TextEncoder().encode(text);
-    const existing = this.files.get(uri.path);
-    this.writeFile(uri, data, { create: !existing, overwrite: true });
-  }
-
-  paths(): string[] {
-    return [...this.files.keys()];
-  }
-
-  clear(): void {
-    this.files.clear();
-  }
-
-  dispose(): void {
-    this.emitter.dispose();
-    this.files.clear();
-  }
+export interface ParsedCodeUri {
+  code: string;
+  language: Language;
 }
 
 /**
  * 云端代码工作区：
- * - 通过虚拟文件系统 kuaioj:/<题号>/<语言>/Main.cpp 把站点代码放进 VS Code 原生编辑器；
- * - 不读写本地磁盘；保存只是写入内存；
- * - 保留会话内草稿，打开新题时优先使用站点“最近提交代码”，没有则给模板。
+ * - 把站点代码写入系统临时目录中的真实文件，例如 /tmp/kuaioj-vscode-xxxx/A1000/cpp17/Main.cpp；
+ * - 因为文件是真实本地文件，VS Code 自带的 C/C++ 编译、运行、断点调试可以直接使用；
+ * - 不读取工作区里的本地代码；退出登录时关闭页签并清理临时目录。
  */
 export class CodeWorkspace implements vscode.Disposable {
-  private readonly fs = new MemoryFileSystem();
-  private readonly registration: vscode.Disposable;
+  private readonly root: string;
   private readonly lastLanguage = new Map<string, Language>();
   private readonly latest = new Map<string, LatestCode>();
+  private readonly contextSubscription: vscode.Disposable;
 
   constructor() {
-    this.registration = vscode.workspace.registerFileSystemProvider(CODE_SCHEME, this.fs, {
-      isCaseSensitive: true,
-      isReadonly: false,
-    });
+    this.root = fs.mkdtempSync(path.join(os.tmpdir(), 'kuaioj-vscode-'));
+    this.contextSubscription = vscode.window.onDidChangeActiveTextEditor(() => this.updateContext());
+    this.updateContext();
   }
 
-  dispose(): void {
-    this.registration.dispose();
-    this.fs.dispose();
+  private updateContext(): void {
+    const editor = vscode.window.activeTextEditor;
+    const active = !!editor && this.isCodeUri(editor.document.uri);
+    void vscode.commands.executeCommand('setContext', CLOUD_EDITOR_CONTEXT, active);
+  }
+
+  codeUriFor(problemCode: string, language: Language): vscode.Uri {
+    return vscode.Uri.file(this.filePath(problemCode, language));
+  }
+
+  private filePath(problemCode: string, language: Language): string {
+    return path.join(
+      this.root,
+      encodeProblemSegment(problemCode),
+      LANGUAGE_SLUGS[language],
+      LANGUAGE_FILES[language],
+    );
+  }
+
+  parseCodeUri(uri: vscode.Uri): ParsedCodeUri | undefined {
+    if (uri.scheme !== 'file') return undefined;
+    const relative = path.relative(this.root, uri.fsPath);
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) return undefined;
+    const parts = relative.split(path.sep);
+    if (parts.length !== 3) return undefined;
+    const code = decodeProblemSegment(parts[0]);
+    if (!code) return undefined;
+    const language = languageFromSlug(parts[1]);
+    if (!language) return undefined;
+    if (parts[2] !== LANGUAGE_FILES[language]) return undefined;
+    return { code, language };
+  }
+
+  isCodeUri(uri: vscode.Uri): boolean {
+    return this.parseCodeUri(uri) !== undefined;
   }
 
   private rememberLatest(problemCode: string, latest?: LatestCode): void {
@@ -244,26 +152,24 @@ export class CodeWorkspace implements vscode.Disposable {
 
   private languagesForProblem(problemCode: string): Language[] {
     const found: Language[] = [];
-    for (const path of this.fs.paths()) {
-      const parts = path.split('/').filter(Boolean);
-      if (parts.length !== 3 || parts[0] !== problemCode) continue;
-      const language = languageFromSlug(parts[1]);
-      if (language && !found.includes(language)) found.push(language);
+    for (const language of Object.keys(LANGUAGE_SLUGS) as Language[]) {
+      if (fs.existsSync(this.filePath(problemCode, language))) found.push(language);
     }
     return found;
   }
 
   private ensureFile(problemCode: string, language: Language): void {
-    const uri = codeUriFor(problemCode, language);
-    if (this.fs.has(uri.path)) return;
+    const file = this.filePath(problemCode, language);
+    if (fs.existsSync(file)) return;
     const latest = this.latest.get(problemCode);
     const content = latest && latest.language === language ? latest.code : codeTemplate(language);
-    this.fs.setText(uri, content);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content, 'utf8');
   }
 
   /**
    * 打开题目时准备代码文件并返回当前要编辑的语言。
-   * 已有会话草稿时优先保留草稿；否则优先使用站点最近提交代码及其语言。
+   * 已有临时草稿时优先保留草稿；否则优先使用站点最近提交代码及其语言。
    */
   prepareProblem(problemCode: string, latest: LatestCode | undefined, preferred: Language | undefined): Language {
     this.rememberLatest(problemCode, latest);
@@ -283,11 +189,10 @@ export class CodeWorkspace implements vscode.Disposable {
     let language: Language;
     if (latest && isLanguage(latest.language) && latest.code) {
       language = latest.language;
-      this.fs.setText(codeUriFor(problemCode, language), latest.code);
     } else {
       language = preferred ?? 'C++17';
-      this.fs.setText(codeUriFor(problemCode, language), codeTemplate(language));
     }
+    this.ensureFile(problemCode, language);
     this.lastLanguage.set(problemCode, language);
     return language;
   }
@@ -302,24 +207,30 @@ export class CodeWorkspace implements vscode.Disposable {
   }
 
   getText(problemCode: string, language: Language): string | undefined {
-    const uri = codeUriFor(problemCode, language);
-    const open = vscode.workspace.textDocuments.find((doc) => doc.uri.toString() === uri.toString());
+    const uri = this.codeUriFor(problemCode, language);
+    const open = vscode.workspace.textDocuments.find((doc) => doc.uri.fsPath === uri.fsPath);
     if (open) return open.getText();
-    return this.fs.getText(uri);
+    try {
+      return fs.readFileSync(uri.fsPath, 'utf8');
+    } catch {
+      return undefined;
+    }
   }
 
   findVisibleEditor(problemCode: string, language: Language): vscode.TextEditor | undefined {
-    const uri = codeUriFor(problemCode, language);
-    return vscode.window.visibleTextEditors.find((editor) => editor.document.uri.toString() === uri.toString());
+    const uri = this.codeUriFor(problemCode, language);
+    return vscode.window.visibleTextEditors.find(
+      (editor) => editor.document.uri.fsPath === uri.fsPath,
+    );
   }
 
-  /** 在原生编辑器中打开或聚焦题目代码（不写入本地磁盘）。 */
+  /** 在原生编辑器中打开或聚焦题目代码（真实本地临时文件，可编译与调试）。 */
   async open(problemCode: string, language: Language): Promise<void> {
     this.ensureFile(problemCode, language);
-    const uri = codeUriFor(problemCode, language);
+    const uri = this.codeUriFor(problemCode, language);
     this.lastLanguage.set(problemCode, language);
 
-    let document = vscode.workspace.textDocuments.find((doc) => doc.uri.toString() === uri.toString());
+    let document = vscode.workspace.textDocuments.find((doc) => doc.uri.fsPath === uri.fsPath);
     if (!document) document = await vscode.workspace.openTextDocument(uri);
 
     const wantedLanguageId = LANGUAGE_IDS[language];
@@ -332,10 +243,10 @@ export class CodeWorkspace implements vscode.Disposable {
     }
 
     const sameEditor = vscode.window.visibleTextEditors.find(
-      (editor) => editor.document.uri.toString() === uri.toString(),
+      (editor) => editor.document.uri.fsPath === uri.fsPath,
     );
-    const anyCodeEditor = vscode.window.visibleTextEditors.find(
-      (editor) => editor.document.uri.scheme === CODE_SCHEME,
+    const anyCodeEditor = vscode.window.visibleTextEditors.find((editor) =>
+      this.isCodeUri(editor.document.uri),
     );
     const column = sameEditor?.viewColumn ?? anyCodeEditor?.viewColumn ?? vscode.ViewColumn.Active;
 
@@ -344,11 +255,12 @@ export class CodeWorkspace implements vscode.Disposable {
       preview: false,
       preserveFocus: false,
     });
+    this.updateContext();
   }
 
-  /** 退出登录时关闭并清空酷爱OJ云代码页签，避免不同账号共用草稿。 */
+  /** 退出登录时关闭并清理酷爱OJ临时代码文件，避免不同账号共用草稿。 */
   async reset(): Promise<void> {
-    const documents = vscode.workspace.textDocuments.filter((doc) => doc.uri.scheme === CODE_SCHEME);
+    const documents = vscode.workspace.textDocuments.filter((doc) => this.isCodeUri(doc.uri));
     for (const doc of documents) {
       if (doc.isDirty) {
         try {
@@ -359,12 +271,12 @@ export class CodeWorkspace implements vscode.Disposable {
       }
     }
 
-    // 关闭所有组里的酷爱OJ虚拟文档页签（包括当前不可见的标签页）。
+    // 关闭所有组里的酷爱OJ代码页签（包括当前不可见的标签页）。
     const tabs = vscode.window.tabGroups.all
       .flatMap((group) => group.tabs)
       .filter(
         (tab) =>
-          tab.input instanceof vscode.TabInputText && tab.input.uri.scheme === CODE_SCHEME,
+          tab.input instanceof vscode.TabInputText && this.isCodeUri(tab.input.uri),
       );
     if (tabs.length) {
       try {
@@ -376,6 +288,21 @@ export class CodeWorkspace implements vscode.Disposable {
 
     this.lastLanguage.clear();
     this.latest.clear();
-    this.fs.clear();
+    try {
+      fs.rmSync(this.root, { recursive: true, force: true });
+    } catch {
+      // 清理失败时忽略，下一次打开题目会重新创建临时文件。
+    }
+    this.updateContext();
+  }
+
+  dispose(): void {
+    this.contextSubscription.dispose();
+    void vscode.commands.executeCommand('setContext', CLOUD_EDITOR_CONTEXT, false);
+    try {
+      fs.rmSync(this.root, { recursive: true, force: true });
+    } catch {
+      // 忽略临时目录清理失败。
+    }
   }
 }

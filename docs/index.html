@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>酷爱OJ for VS Code · 官网</title>
-  <meta name="description" content="酷爱OJ VS Code 插件官网：侧边栏题库搜索、题面、提交评测与提交记录；代码在 VS Code 原生编辑器中使用云端虚拟文档编辑。">
+  <meta name="description" content="酷爱OJ VS Code 插件官网：侧边栏题库搜索、题面、提交评测与提交记录；云端代码写入本地临时文件，可直接编译、运行和调试。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="酷爱OJ for VS Code">
   <meta property="og:description" content="把酷爱OJ装进 VS Code：侧边栏刷题，原生编辑器写云代码。">
@@ -44,7 +44,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">v0.4.6 · GPLv3 · 开源</span>
+          <span class="eyebrow">v0.5.0 · GPLv3 · 开源</span>
           <h1>把酷爱OJ，<br><span class="grad">装进你的 VS Code</span></h1>
           <p class="lead">侧边栏刷题，原生编辑器写云代码。题库搜索、题面、提交、评测、提交记录，一条链路都在 VS Code 里完成。</p>
           <div class="hero-actions">
@@ -52,7 +52,7 @@
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               从 Marketplace 安装
             </a>
-            <a class="btn ghost" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.6/kuaioj-vscode-0.4.6.vsix" target="_blank" rel="noopener">下载 VSIX</a>
+            <a class="btn ghost" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.5.0/kuaioj-vscode-0.5.0.vsix" target="_blank" rel="noopener">下载 VSIX</a>
             <a class="btn ghost" href="https://github.com/cavanluo666/kuaioj-vscode" target="_blank" rel="noopener">GitHub 源码</a>
             <a class="btn ghost" href="https://gitee.com/cavanlch/kuaioj-vscode" target="_blank" rel="noopener">Gitee 镜像</a>
           </div>
@@ -62,8 +62,8 @@
           </div>
           <ul class="chips" aria-label="特性">
             <li>原生编辑器</li>
-            <li>云端虚拟文档</li>
-            <li>不读写本地文件</li>
+            <li>可本地编译调试</li>
+            <li>临时文件自动清理</li>
             <li>低频请求</li>
           </ul>
         </div>
@@ -91,7 +91,7 @@
               </aside>
               <div class="mock-main">
                 <div class="mock-editor-tabs"><span class="active">Main.cpp</span><span>酷爱OJ 云代码</span></div>
-                <div class="mock-breadcrumb">kuaioj://A1000/cpp17/Main.cpp</div>
+                <div class="mock-breadcrumb">/tmp/kuaioj-vscode/A1000/cpp17/Main.cpp</div>
                 <pre class="mock-code"><span class="ln">1</span><span class="kw">#include</span> <span class="str">&lt;bits/stdc++.h&gt;</span>
 <span class="ln">2</span><span class="kw">using namespace</span> std;
 <span class="ln">3</span>
@@ -128,12 +128,12 @@
           <article class="feature-card">
             <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <h3>云代码，原生编辑</h3>
-            <p>通过 <code>kuaioj://</code> 虚拟文档在原生编辑器中打开站点最近提交代码，语法高亮、查找、撤销、格式化全部保留。</p>
+            <p>把站点最近提交代码写入本地临时文件，在原生编辑器中打开；语法高亮、查找、撤销、格式化，以及编译、运行、调试全部可用。</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
-            <h3>不碰本地文件</h3>
-            <p>打开题目不会读取工作区里的本地代码；<code>Ctrl+S</code> 也只保存到会话内的虚拟文件系统，不写入磁盘。</p>
+            <h3>可编译、可调试</h3>
+            <p>云端代码写入系统临时目录，不读取工作区里的本地代码；C++ 可直接用 VS Code 的 C/C++ 扩展编译并断点调试，退出登录时自动清理。</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
@@ -162,9 +162,9 @@
           <p>题库和题面固定在侧边栏，代码文档在工作区打开。你可以继续使用 VS Code 的查找、多光标、代码片段、格式化与快捷键。</p>
           <ul class="check-list">
             <li>打开题目：读取站点最近提交代码或语言模板</li>
-            <li>切换语言：会话内保留各语言草稿，不覆盖</li>
+            <li>切换语言：临时目录内保留各语言草稿，不覆盖</li>
             <li>提交代码：读取云文档最新缓冲区，不需要手动保存</li>
-            <li>退出登录：自动保存并关闭云代码页签，清空草稿</li>
+            <li>退出登录：自动保存并关闭云代码页签，清理草稿与临时文件</li>
           </ul>
         </div>
         <div class="flow-card">
@@ -188,7 +188,7 @@
         <div class="install-grid">
           <div class="install-steps">
             <div class="step"><span>1</span><div><h3>从 Marketplace 安装</h3><p>打开 VS Code 扩展面板，搜索 <strong>酷爱OJ</strong> 并点击安装；也可以执行右侧命令，或前往 Marketplace 页面。</p><a class="text-link" href="https://marketplace.visualstudio.com/items?itemName=cavanluo.kuaioj-vscode" target="_blank" rel="noopener">在 Marketplace 查看 →</a></div></div>
-            <div class="step"><span>2</span><div><h3>或手动安装 VSIX</h3><p>从 GitHub Release 下载最新的 <code>.vsix</code>，在扩展面板右上角选择 <strong>Install from VSIX...</strong> 手动安装。</p><a class="text-link" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.4.6/kuaioj-vscode-0.4.6.vsix" target="_blank" rel="noopener">下载 kuaioj-vscode-0.4.6.vsix →</a></div></div>
+            <div class="step"><span>2</span><div><h3>或手动安装 VSIX</h3><p>从 GitHub Release 下载最新的 <code>.vsix</code>，在扩展面板右上角选择 <strong>Install from VSIX...</strong> 手动安装。</p><a class="text-link" href="https://github.com/cavanluo666/kuaioj-vscode/releases/download/v0.5.0/kuaioj-vscode-0.5.0.vsix" target="_blank" rel="noopener">下载 kuaioj-vscode-0.5.0.vsix →</a></div></div>
             <div class="step"><span>3</span><div><h3>打开酷爱OJ</h3><p>点击活动栏的“酷爱OJ”图标，登录账号，在“题库”中搜索并打开题目。</p></div></div>
           </div>
           <div class="code-card">
@@ -197,7 +197,7 @@
 code --install-extension cavanluo.kuaioj-vscode
 
 <span class="c-dim"># 或手动安装下载好的 VSIX</span>
-code --install-extension kuaioj-vscode-0.4.6.vsix
+code --install-extension kuaioj-vscode-0.5.0.vsix
 
 <span class="c-dim"># 从源码构建</span>
 git clone https://github.com/cavanluo666/kuaioj-vscode.git

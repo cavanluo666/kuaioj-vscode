@@ -70,7 +70,7 @@ export function stripSourceStamp(code: string): string {
 
 /**
  * 生成只在提交 payload 中出现的来源注释。
- * 不修改编辑器文档、草稿或虚拟文件系统中的代码，也不收集 IP / MAC 信息。
+ * 不修改编辑器文档、草稿或本地临时代码文件，也不收集 IP / MAC 信息。
  */
 export function buildSourceStamp(
   code: string,

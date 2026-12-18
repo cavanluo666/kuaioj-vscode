@@ -33,7 +33,7 @@ function originOf(url: string): string {
 
 /**
  * 侧边栏视图：题库、题面、评测结果与提交记录。
- * 代码编辑不在这里，而是交给 VS Code 原生编辑器中的 kuaioj: 虚拟云文档。
+ * 代码编辑不在这里，而是交给 VS Code 原生编辑器中的本地临时代码文件。
  */
 export class OJViewProvider implements vscode.WebviewViewProvider {
   public static readonly viewType = 'kuaioj.view';
@@ -243,7 +243,7 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
 
         <div class="about-card">
           <h3>关于本插件</h3>
-          <p>在 VS Code 侧边栏中浏览题库、查看题面、提交代码和查看评测结果；代码在 VS Code 原生编辑器中以云端虚拟文档编辑，不读写本地代码文件。</p>
+          <p>在 VS Code 侧边栏中浏览题库、查看题面、提交代码和查看评测结果；云端代码会写入本地临时文件，可直接使用 VS Code 的编译、运行和调试，退出登录时清理。</p>
           <p class="about-meta">版本 ${this.version} · 官网 <button class="about-inline-link" type="button" data-action="openExternal" data-url="https://vscode-kuai.246644.xyz/">vscode-kuai.246644.xyz</button></p>
         </div>
       </section>

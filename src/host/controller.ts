@@ -20,7 +20,7 @@ import {
 } from '../shared/types';
 import { isLanguage } from '../shared/languages';
 import { apiBase, errorMessage, HttpError } from './http';
-import { CodeWorkspace, CODE_SCHEME, parseCodeUri } from './codeWorkspace';
+import { CodeWorkspace } from './codeWorkspace';
 import { buildSourceStamp } from './sourceStamp';
 
 interface ProblemPickItem extends vscode.QuickPickItem {
@@ -511,11 +511,11 @@ export class KuaiojController implements vscode.Disposable {
       return;
     }
     const editor = vscode.window.activeTextEditor;
-    if (!editor || editor.document.uri.scheme !== CODE_SCHEME) {
+    if (!editor || !this.code.isCodeUri(editor.document.uri)) {
       void vscode.window.showInformationMessage('请在酷爱OJ云代码编辑器中使用提交命令。');
       return;
     }
-    const parsed = parseCodeUri(editor.document.uri);
+    const parsed = this.code.parseCodeUri(editor.document.uri);
     if (!parsed) return;
 
     if (this.problemState.status !== 'loaded' || this.problemState.problem?.code !== parsed.code) {
@@ -532,7 +532,7 @@ export class KuaiojController implements vscode.Disposable {
     try {
       await editor.document.save();
     } catch {
-      // 保存到内存失败时仍用当前缓冲区内容提交。
+      // 保存临时文件失败时仍用当前缓冲区内容提交。
     }
     await this.submitCode(editor.document.getText(), parsed.language);
   }
