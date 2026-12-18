@@ -8,7 +8,7 @@
 - 官网：[vscode-kuai.246644.xyz](https://vscode-kuai.246644.xyz/)
 - GitHub 仓库：[cavanluo666/kuaioj-vscode](https://github.com/cavanluo666/kuaioj-vscode)
 - Gitee 镜像：[cavanlch/kuaioj-vscode](https://gitee.com/cavanlch/kuaioj-vscode)
-- 扩展 ID：`cavan.kuaioj-vscode`
+- 扩展 ID：`cavanluo.kuaioj-vscode`
 - 最低 VS Code 版本：1.90
 
 ## 界面设计
@@ -82,7 +82,7 @@
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.4.0.vsix --force
+code --install-extension kuaioj-vscode-0.4.1.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
