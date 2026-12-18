@@ -86,6 +86,14 @@
 - 访问令牌保存在 VS Code `SecretStorage`，到期前自动刷新。
 - 登录失效时会关闭并清空云代码页签，回到未登录状态，避免不同账号共用草稿。
 
+### 8. 新建 C++ 文件（整合原“新建 C++ 文件”插件）
+
+- `文件 → 新建文件…` 菜单新增 **C++ 源文件 (.cpp)** 与 **C++ 头文件 (.hpp)**，创建未保存文档，`Ctrl+S` 时自动建议扩展名。
+- 资源管理器右键文件夹，可执行 **新建 C++ 源文件（保存到文件夹）** / **新建 C++ 头文件（保存到文件夹）**，输入文件名后直接落盘。
+- 源文件模板使用 `#include <iostream>` 的 Hello World，光标定位到 `std::cout` 所在行；头文件模板自动生成 `#ifndef / #define / #endif` 保护宏。
+- 文件名检查：源文件要求 `.cpp / .cc / .cxx`，头文件要求 `.hpp / .h / .hh`，并且不允许路径分隔符；已存在同名文件时可选择“打开它”。
+- 原 `local.new-cpp-file` 扩展的功能已经全部并入本插件，可以从扩展面板卸载旧扩展，避免菜单重复。
+
 ## 安装
 
 ### 从 Marketplace 安装
@@ -103,7 +111,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.5.0.vsix --force
+code --install-extension kuaioj-vscode-0.6.0.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
@@ -191,6 +199,8 @@ src/
     apiClient.ts                   API 客户端（串行、限速、401 刷新）
     authService.ts                 登录、滑块验证、令牌刷新
     codeWorkspace.ts               云端代码临时文件与原生编辑器打开逻辑
+    cppFiles.ts                    新建 C++ 源文件/头文件命令
+    cppTemplates.ts                C++ 源文件/头文件模板与文件名校验
     controller.ts                  业务流程编排
     problemService.ts              题库列表、搜索、题面适配
     submissionService.ts           提交、评测结果、提交记录、最近代码

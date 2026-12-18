@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { KuaiojController, normalizeServerUrl } from './host/controller';
 import { OJViewProvider } from './views/ojViewProvider';
+import { registerCppFileCommands } from './host/cppFiles';
 
 export function activate(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel('酷爱OJ');
@@ -19,6 +20,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const controller = new KuaiojController(context, view, statusBar, output);
   context.subscriptions.push(controller);
+  registerCppFileCommands(context);
 
   const ready = controller.initialize().catch((error: unknown) => {
     const message = error instanceof Error ? error.message : String(error);

@@ -1,8 +1,8 @@
 {
   "name": "kuaioj-vscode",
   "displayName": "酷爱OJ",
-  "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录/关于，代码写入本地临时文件并支持原生编译与调试。",
-  "version": "0.5.0",
+  "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录/关于，代码写入本地临时文件并支持原生编译与调试；内置新建 C++ 源文件/头文件命令。",
+  "version": "0.6.0",
   "publisher": "cavanluo",
   "license": "GPL-3.0-only",
   "engines": {
@@ -26,7 +26,11 @@
     "onCommand:kuaioj.login",
     "onCommand:kuaioj.logout",
     "onCommand:kuaioj.submit",
-    "onCommand:kuaioj.selectLanguage"
+    "onCommand:kuaioj.selectLanguage",
+    "kuaioj.newUntitledCpp",
+    "kuaioj.newUntitledHeader",
+    "kuaioj.createCppFile",
+    "kuaioj.createCppHeader"
   ],
   "contributes": {
     "viewsContainers": {
@@ -84,6 +88,30 @@
         "title": "选择提交语言",
         "category": "酷爱OJ",
         "icon": "$(code)"
+      },
+      {
+        "command": "kuaioj.newUntitledCpp",
+        "title": "C++ 源文件 (.cpp)",
+        "shortTitle": "C++ 源文件",
+        "category": "新建文件",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "kuaioj.newUntitledHeader",
+        "title": "C++ 头文件 (.hpp)",
+        "shortTitle": "C++ 头文件",
+        "category": "新建文件",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "kuaioj.createCppFile",
+        "title": "新建 C++ 源文件（保存到文件夹）",
+        "category": "C++"
+      },
+      {
+        "command": "kuaioj.createCppHeader",
+        "title": "新建 C++ 头文件（保存到文件夹）",
+        "category": "C++"
       }
     ],
     "configuration": {
@@ -121,6 +149,44 @@
           "command": "kuaioj.selectLanguage",
           "when": "kuaioj.cloudEditor",
           "group": "kuaioj@2"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "kuaioj.newUntitledCpp",
+          "group": "cpp"
+        },
+        {
+          "command": "kuaioj.newUntitledHeader",
+          "group": "cpp"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "kuaioj.createCppFile",
+          "group": "cppfile@1",
+          "when": "explorerResourceIsFolder"
+        },
+        {
+          "command": "kuaioj.createCppHeader",
+          "group": "cppfile@2",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kuaioj.newUntitledCpp"
+        },
+        {
+          "command": "kuaioj.newUntitledHeader"
+        },
+        {
+          "command": "kuaioj.createCppFile",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "kuaioj.createCppHeader",
+          "when": "workspaceFolderCount > 0"
         }
       ]
     },
