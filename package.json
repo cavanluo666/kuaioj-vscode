@@ -1,0 +1,169 @@
+{
+  "name": "kuaioj-vscode",
+  "displayName": "酷爱OJ",
+  "description": "在 VS Code 侧边栏中使用酷爱OJ：题库搜索、题面、评测与提交记录；代码在 VS Code 原生编辑器中以云端虚拟文档编辑。",
+  "version": "0.2.0",
+  "publisher": "cavan",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "kuaioj",
+    "oj",
+    "vscode",
+    "algorithm"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:kuaioj.view",
+    "onCommand:kuaioj.openPage",
+    "onCommand:kuaioj.openProblem",
+    "onCommand:kuaioj.login",
+    "onCommand:kuaioj.logout",
+    "onCommand:kuaioj.submit",
+    "onCommand:kuaioj.selectLanguage"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kuaioj",
+          "title": "酷爱OJ",
+          "icon": "media/kuaioj.png"
+        }
+      ]
+    },
+    "views": {
+      "kuaioj": [
+        {
+          "id": "kuaioj.view",
+          "name": "题目与评测",
+          "type": "webview",
+          "contextualTitle": "酷爱OJ"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kuaioj.openPage",
+        "title": "显示酷爱OJ侧边栏",
+        "category": "酷爱OJ",
+        "icon": "$(browser)"
+      },
+      {
+        "command": "kuaioj.openProblem",
+        "title": "按题号打开题目",
+        "category": "酷爱OJ",
+        "icon": "$(book)"
+      },
+      {
+        "command": "kuaioj.login",
+        "title": "登录",
+        "category": "酷爱OJ",
+        "icon": "$(account)"
+      },
+      {
+        "command": "kuaioj.logout",
+        "title": "退出登录",
+        "category": "酷爱OJ",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "kuaioj.submit",
+        "title": "提交到酷爱OJ",
+        "category": "酷爱OJ",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "kuaioj.selectLanguage",
+        "title": "选择提交语言",
+        "category": "酷爱OJ",
+        "icon": "$(code)"
+      }
+    ],
+    "configuration": {
+      "title": "酷爱OJ",
+      "properties": {
+        "kuaioj.serverUrl": {
+          "type": "string",
+          "default": "https://kuaioj.com",
+          "scope": "application",
+          "markdownDescription": "酷爱OJ 站点地址。修改后需要重新加载 VS Code 窗口生效。"
+        },
+        "kuaioj.autoPoll": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "markdownDescription": "提交后自动低频查询评测结果（1 秒、1.5 秒、之后每 2 秒，最多自动查询 60 秒）。关闭后只查询一次，后续由“继续查询”按钮触发。"
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "kuaioj.submit",
+          "when": "resourceScheme == 'kuaioj'",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "kuaioj.submit",
+          "when": "resourceScheme == 'kuaioj'",
+          "group": "kuaioj@1"
+        },
+        {
+          "command": "kuaioj.selectLanguage",
+          "when": "resourceScheme == 'kuaioj'",
+          "group": "kuaioj@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "kuaioj.submit",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorTextFocus && resourceScheme == 'kuaioj'"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@traptitech/markdown-it-katex": "^3.1.0",
+    "dompurify": "^3.2.4",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.17.19",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.3.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cavanluo666/kuaioj-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cavanluo666/kuaioj-vscode/issues"
+  },
+  "homepage": "https://github.com/cavanluo666/kuaioj-vscode#readme"
+}
