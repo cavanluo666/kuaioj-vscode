@@ -21,7 +21,7 @@ import {
 import { isLanguage } from '../shared/languages';
 import { apiBase, errorMessage, HttpError } from './http';
 import { CodeWorkspace, CODE_SCHEME, parseCodeUri } from './codeWorkspace';
-import { buildSourceStamp, collectLocalNetworkInfo, fetchPublicIp, SourceStampInfo } from './sourceStamp';
+import { buildSourceStamp } from './sourceStamp';
 
 interface ProblemPickItem extends vscode.QuickPickItem {
   code?: string;
@@ -102,7 +102,6 @@ export class KuaiojController implements vscode.Disposable {
   private historyRequestSeq = 0;
   private readonly imageCache = new Map<string, string>();
   private imageQueue: Promise<void> = Promise.resolve();
-  private sourceStampCache?: { info: SourceStampInfo; expiresAt: number };
 
   constructor(
     private readonly context: vscode.ExtensionContext,
@@ -749,18 +748,6 @@ export class KuaiojController implements vscode.Disposable {
     }
   }
 
-  private async getSourceStampInfo(): Promise<SourceStampInfo> {
-    const now = Date.now();
-    if (this.sourceStampCache && this.sourceStampCache.expiresAt > now) {
-      return this.sourceStampCache.info;
-    }
-    const local = collectLocalNetworkInfo();
-    const publicIp = await fetchPublicIp();
-    const info: SourceStampInfo = { ...local, ...(publicIp ? { publicIp } : {}) };
-    this.sourceStampCache = { info, expiresAt: now + 10 * 60_000 };
-    return info;
-  }
-
   async submitCode(rawCode: string, rawLanguage: string): Promise<void> {
     if (this.submitting) return;
     if (!this.auth.isLoggedIn) {
@@ -807,15 +794,7 @@ export class KuaiojController implements vscode.Disposable {
     if (language !== this.preferredLanguage) this.setPreferredLanguage(language);
 
     this.submitting = true;
-    let stampedCode: string;
-    try {
-      const stampInfo = await this.getSourceStampInfo();
-      stampedCode = buildSourceStamp(code, language, stampInfo);
-    } catch {
-      this.submitting = false;
-      this.view.post({ type: 'notice', level: 'error', message: '生成提交来源注释失败，请重试。' });
-      return;
-    }
+    const stampedCode = buildSourceStamp(code, language);
     if (stampedCode.length > MAX_CODE_LENGTH) {
       this.submitting = false;
       this.view.post({

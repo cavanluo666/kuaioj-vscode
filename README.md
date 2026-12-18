@@ -58,10 +58,9 @@
 
 #### 提交来源注释
 
-- 每次提交时，只在发送给酷爱OJ的请求代码头部加入一条中文来源注释，写明通过酷爱OJ VS Code 插件提交，并附上官网页 `https://vscode-kuai.246644.xyz/`、公网 IP、本机 IP 与 MAC 地址。
+- 每次提交时，只在发送给酷爱OJ的请求代码头部加入一条中文来源注释，写明通过酷爱OJ VS Code 插件提交，并附上官网页 `https://vscode-kuai.246644.xyz/`。注释不包含 IP、MAC 或任何网络信息。
 - 这条注释不会写回 VS Code 编辑器、`kuaioj:` 虚拟云文档或代码草稿，IDE 中始终只看到原始代码。
-- 再次读取站点 `latest-code` 时会自动剥离这条注释；再次提交前也会先剥离旧注释再加新注释，因此不会重复累加。
-- 公网 IP 通过 `api.ipify.org` 查询，失败时省略公网部分；网络信息缓存 10 分钟。
+- 再次读取站点 `latest-code` 时会自动剥离这条注释（包括旧版本带 IP/MAC 的注释）；再次提交前也会先剥离旧注释再加新注释，因此不会重复累加。
 
 ### 5. 提交记录（侧边栏“记录”页签）
 
@@ -100,7 +99,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.4.3.vsix --force
+code --install-extension kuaioj-vscode-0.4.4.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
@@ -148,7 +147,7 @@ npm run build
 - 用户名、昵称、最近题目和语言偏好保存在 VS Code 状态中，仅用于显示和恢复。
 - 令牌不传进 Webview；所有需要鉴权的请求都在扩展宿主机中完成。
 - 题面 Markdown 渲染后用 DOMPurify 清洗，脚本、事件属性、iframe、javascript: 链接会被移除。
-- 提交时附加的来源注释包含官网、IP 与 MAC 地址；该注释不会写回编辑器，并且在再次读取云端代码时自动移除。
+- 提交时附加的来源注释只包含插件名称与官网地址，不包含 IP、MAC 等网络信息；该注释不会写回编辑器，并且在再次读取云端代码时自动移除。
 - 题面链接只允许 http/https，并用系统浏览器打开。
 
 ## 许可证
