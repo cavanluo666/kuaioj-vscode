@@ -138,7 +138,8 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "package": "npm run build && vsce package --no-dependencies"
+    "package": "npm run build && vsce package --no-dependencies",
+    "publish:marketplace": "npm run build && vsce publish --oidc --no-dependencies"
   },
   "dependencies": {
     "@traptitech/markdown-it-katex": "^3.1.0",
@@ -151,7 +152,7 @@
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^20.17.19",
     "@types/vscode": "^1.90.0",
-    "@vscode/vsce": "^3.3.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
     "jsdom": "^26.0.0",
     "typescript": "^5.7.3",

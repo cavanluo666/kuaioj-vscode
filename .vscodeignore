@@ -11,3 +11,4 @@ DESIGN.md
 .gitignore
 test-results/**
 docs/**
+.github/**
