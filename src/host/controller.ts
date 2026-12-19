@@ -28,6 +28,11 @@ interface ProblemPickItem extends vscode.QuickPickItem {
   input?: boolean;
 }
 
+interface LanguagePickItem extends vscode.QuickPickItem {
+  language?: Language;
+  toggleOptimize?: boolean;
+}
+
 const CURRENT_PROBLEM_KEY = 'kuaioj.currentProblem';
 const RECENT_PROBLEMS_KEY = 'kuaioj.recentProblems';
 const PREFERRED_LANGUAGE_KEY = 'kuaioj.preferredLanguage';
@@ -174,7 +179,7 @@ export class KuaiojController implements vscode.Disposable {
     this.view.post({ type: 'submission', submission: this.submissionState });
     this.view.post({ type: 'history', history: this.historyState });
     if (loggedIn) {
-      this.view.post({ type: 'settings', preferredLanguage: this.preferredLanguage, autoPoll: this.autoPoll });
+      this.view.post({ type: 'settings', preferredLanguage: this.preferredLanguage, autoPoll: this.autoPoll, optimize: this.optimize });
     }
     this.updateContextKeys();
     this.updateStatusBar();
@@ -197,6 +202,7 @@ export class KuaiojController implements vscode.Disposable {
       history: this.historyState,
       preferredLanguage: this.preferredLanguage,
       autoPoll: this.autoPoll,
+      optimize: this.optimize,
       serverUrl: this.serverUrl,
     };
   }
@@ -470,23 +476,69 @@ export class KuaiojController implements vscode.Disposable {
       this.view.post({ type: 'notice', level: 'warning', message: '请先从题库打开一道题目。' });
       return;
     }
-    const current = this.problemState.codeLanguage;
-    const items = SUPPORTED_LANGUAGES.map((language) => ({
-      label: language.label,
-      description: language.id === current ? '当前' : '',
-      language: language.id,
-    }));
-    const picked = await vscode.window.showQuickPick(items, {
-      placeHolder: '选择提交语言',
-      ignoreFocusOut: true,
-    });
-    if (!picked) return;
 
-    this.code.selectLanguage(code, picked.language);
-    this.setPreferredLanguage(picked.language);
-    this.problemState = { ...this.problemState, codeLanguage: picked.language };
-    this.view.post({ type: 'codeLanguage', language: picked.language });
-    await this.code.open(code, picked.language);
+    for (;;) {
+      const current = this.problemState.codeLanguage;
+      const items: LanguagePickItem[] = SUPPORTED_LANGUAGES.map((language) => ({
+        label: language.label,
+        description: language.id === current ? '当前语言' : '',
+        language: language.id,
+      }));
+      items.push(
+        { label: '', kind: vscode.QuickPickItemKind.Separator },
+        {
+          label: 'O2 优化：' + (this.optimize ? '已开启' : '已关闭'),
+          description: '点击切换',
+          detail: '关闭后提交参数 optimize 为 false；再次点击可重新开启',
+          iconPath: new vscode.ThemeIcon(this.optimize ? 'check' : 'circle-outline'),
+          toggleOptimize: true,
+        },
+      );
+      const picked = await vscode.window.showQuickPick(items, {
+        placeHolder: '选择提交语言（O2 优化：' + (this.optimize ? '开启' : '关闭') + '）',
+        ignoreFocusOut: true,
+      });
+      if (!picked) return;
+
+      if (picked.toggleOptimize) {
+        const next = !this.optimize;
+        const config = vscode.workspace.getConfiguration('kuaioj');
+        const inspected = config.inspect<boolean>('optimize');
+        const target =
+          inspected?.workspaceFolderValue !== undefined
+            ? vscode.ConfigurationTarget.WorkspaceFolder
+            : inspected?.workspaceValue !== undefined
+              ? vscode.ConfigurationTarget.Workspace
+              : vscode.ConfigurationTarget.Global;
+        try {
+          await config.update('optimize', next, target);
+        } catch (error) {
+          this.view.post({
+            type: 'notice',
+            level: 'error',
+            message: this.formatError(error, '切换 O2 优化失败'),
+          });
+          continue;
+        }
+        this.optimize = next;
+        this.view.post({
+          type: 'settings',
+          preferredLanguage: this.preferredLanguage,
+          autoPoll: this.autoPoll,
+          optimize: this.optimize,
+        });
+        continue;
+      }
+
+      const language = picked.language;
+      if (!language) continue;
+      this.code.selectLanguage(code, language);
+      this.setPreferredLanguage(language);
+      this.problemState = { ...this.problemState, codeLanguage: language };
+      this.view.post({ type: 'codeLanguage', language });
+      await this.code.open(code, language);
+      return;
+    }
   }
 
   /** 页面的“提交代码”按钮：读取当前题目对应的云代码缓冲区后提交。 */
@@ -1127,7 +1179,7 @@ export class KuaiojController implements vscode.Disposable {
     const config = vscode.workspace.getConfiguration('kuaioj');
     this.autoPoll = config.get<boolean>('autoPoll', true);
     this.optimize = config.get<boolean>('optimize', true);
-    this.view.post({ type: 'settings', preferredLanguage: this.preferredLanguage, autoPoll: this.autoPoll });
+    this.view.post({ type: 'settings', preferredLanguage: this.preferredLanguage, autoPoll: this.autoPoll, optimize: this.optimize });
   }
 
   dispose(): void {

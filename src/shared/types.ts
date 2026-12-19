@@ -170,6 +170,7 @@ export interface ViewState {
   history: SubmissionHistoryState;
   preferredLanguage?: string;
   autoPoll: boolean;
+  optimize: boolean;
   serverUrl: string;
 }
 
@@ -188,7 +189,7 @@ export type HostMessage =
   | { type: 'codeLanguage'; language?: string }
   | { type: 'submission'; submission: SubmissionViewState; switchTab?: boolean }
   | { type: 'history'; history: SubmissionHistoryState }
-  | { type: 'settings'; preferredLanguage?: string; autoPoll: boolean }
+  | { type: 'settings'; preferredLanguage?: string; autoPoll: boolean; optimize: boolean }
   | { type: 'notice'; level: 'info' | 'warning' | 'error'; message: string }
   | { type: 'image'; url: string; dataUrl: string }
   | { type: 'imageError'; url: string };

@@ -190,7 +190,7 @@ export class OJViewProvider implements vscode.WebviewViewProvider {
         <div id="problem-meta" class="problem-meta" hidden></div>
         <div class="problem-actions">
           <button id="btn-open-code" class="btn subtle" type="button" title="在 VS Code 原生编辑器中打开云代码">打开代码</button>
-          <button id="btn-language" class="btn subtler" type="button" title="切换提交语言">语言：C++17</button>
+          <button id="btn-language" class="btn subtler" type="button" title="切换提交语言 / O2 优化">语言：C++17</button>
           <button id="btn-submit" class="btn primary" type="button" title="提交当前题目的云代码">提交代码</button>
           <button id="btn-refresh" class="btn subtler" type="button" title="刷新题面">刷新</button>
         </div>

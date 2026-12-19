@@ -256,7 +256,7 @@ function renderControls(): void {
   const busy = submission.phase === 'submitting' || submission.phase === 'polling';
   const language = problem.codeLanguage || preferredLanguage || 'C++17';
 
-  btnLanguage.textContent = `语言：${language}`;
+  btnLanguage.textContent = '语言：' + language + ' · O2 ' + (state.optimize ? '开' : '关');
   btnLanguage.disabled = !auth.loggedIn || !loaded;
   btnOpenCode.disabled = !auth.loggedIn || !loaded;
   btnSubmit.disabled = !auth.loggedIn || !loaded || busy;
@@ -1057,6 +1057,7 @@ window.addEventListener('message', (event: MessageEvent) => {
       if (!state) return;
       state.preferredLanguage = message.preferredLanguage;
       state.autoPoll = message.autoPoll;
+      state.optimize = message.optimize;
       renderControls();
       break;
     }

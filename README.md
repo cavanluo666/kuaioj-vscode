@@ -54,7 +54,7 @@
 ### 4. 提交与评测（侧边栏“结果”页签）
 
 - “提交代码”会读取当前题目云代码文件的最新缓冲区内容（包括未保存的编辑）。
-- 是否开启 O2 优化由设置 `kuaioj.optimize` 控制，默认开启。
+- 是否开启 O2 优化可在题面页签的“语言”选择菜单中直接切换，按钮上会显示当前 O2 状态；默认开启，也会同步到设置 `kuaioj.optimize`。
 - 自动低频查询结果：首次 1 秒、第二次 1.5 秒、之后每 2 秒；最多自动查询 60 秒。
 - 支持 AC / PC / WA / TLE / MLE / OLE / ILE / RE / CE / CME / PRT / DLK / SE / UKE / UNK 等结果。
 - 显示耗时、内存、编译信息、评测信息、测试点详情。
@@ -111,7 +111,7 @@ Marketplace 页面：<https://marketplace.visualstudio.com/items?itemName=cavanl
 ```bash
 npm install
 npm run package
-code --install-extension kuaioj-vscode-0.6.1.vsix --force
+code --install-extension kuaioj-vscode-0.6.2.vsix --force
 ```
 
 也可以在 VS Code 扩展面板右上角菜单选择 **Install from VSIX...**，选中生成的 `.vsix` 文件。安装后重新加载 VS Code 窗口。
@@ -140,7 +140,7 @@ npm run build
 | --- | --- | --- |
 | `kuaioj.serverUrl` | `https://kuaioj.com` | 站点地址；只接受 https（localhost 调试可用 http）。修改后重新加载窗口生效。 |
 | `kuaioj.autoPoll` | `true` | 提交后自动低频查询评测结果；关闭后只查询一次，之后靠“继续查询”。 |
-| `kuaioj.optimize` | `true` | 提交时是否开启 O2 优化；关闭后提交参数 `optimize` 为 `false`。 |
+| `kuaioj.optimize` | `true` | 提交时是否开启 O2 优化；也可以在题面页签的“语言”菜单里切换，关闭后提交参数 `optimize` 为 `false`。 |
 
 ## 对站点的请求控制
 

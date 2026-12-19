@@ -2,7 +2,7 @@
   "name": "kuaioj-vscode",
   "displayName": "酷爱OJ",
   "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录/关于，代码写入本地临时文件并支持原生编译与调试；内置新建 C++ 源文件/头文件命令。",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "publisher": "cavanluo",
   "license": "GPL-3.0-only",
   "engines": {
@@ -133,7 +133,7 @@
           "type": "boolean",
           "default": true,
           "scope": "window",
-          "markdownDescription": "提交时是否开启 O2 优化（对应提交接口的 optimize 参数）。关闭后以未优化方式提交。"
+          "markdownDescription": "提交时是否开启 O2 优化（对应提交接口的 optimize 参数）。也可以在题面页签的“语言”选择菜单中直接切换。"
         }
       }
     },
