@@ -94,6 +94,7 @@ export class KuaiojController implements vscode.Disposable {
   private preferredLanguage?: Language;
   private currentCode?: string;
   private autoPoll: boolean;
+  private optimize: boolean;
   private submitting = false;
   private disposed = false;
   private authEpoch = 0;
@@ -112,6 +113,7 @@ export class KuaiojController implements vscode.Disposable {
     const config = vscode.workspace.getConfiguration('kuaioj');
     this.serverUrl = normalizeServerUrl(config.get<string>('serverUrl'));
     this.autoPoll = config.get<boolean>('autoPoll', true);
+    this.optimize = config.get<boolean>('optimize', true);
 
     this.auth = new AuthService(this.serverUrl, context.secrets, context.globalState);
     this.api = new ApiClient(this.serverUrl, {
@@ -137,7 +139,9 @@ export class KuaiojController implements vscode.Disposable {
 
     await this.auth.init();
 
-    this.autoPoll = vscode.workspace.getConfiguration('kuaioj').get<boolean>('autoPoll', true);
+    const config = vscode.workspace.getConfiguration('kuaioj');
+    this.autoPoll = config.get<boolean>('autoPoll', true);
+    this.optimize = config.get<boolean>('optimize', true);
     this.currentCode = this.context.workspaceState.get<string>(CURRENT_PROBLEM_KEY);
     const savedLanguage = this.context.workspaceState.get<string>(PREFERRED_LANGUAGE_KEY);
     this.preferredLanguage = isLanguage(savedLanguage) ? savedLanguage : undefined;
@@ -815,7 +819,7 @@ export class KuaiojController implements vscode.Disposable {
         problemId: problem.code,
         language,
         code: stampedCode,
-        optimize: true,
+        optimize: this.optimize,
       });
 
       this.submitting = false;
@@ -1120,7 +1124,9 @@ export class KuaiojController implements vscode.Disposable {
   }
 
   refreshSettings(): void {
-    this.autoPoll = vscode.workspace.getConfiguration('kuaioj').get<boolean>('autoPoll', true);
+    const config = vscode.workspace.getConfiguration('kuaioj');
+    this.autoPoll = config.get<boolean>('autoPoll', true);
+    this.optimize = config.get<boolean>('optimize', true);
     this.view.post({ type: 'settings', preferredLanguage: this.preferredLanguage, autoPoll: this.autoPoll });
   }
 

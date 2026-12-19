@@ -2,7 +2,7 @@
   "name": "kuaioj-vscode",
   "displayName": "酷爱OJ",
   "description": "酷爱OJ VS Code 插件：侧边栏题库/题面/评测/记录/关于，代码写入本地临时文件并支持原生编译与调试；内置新建 C++ 源文件/头文件命令。",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "publisher": "cavanluo",
   "license": "GPL-3.0-only",
   "engines": {
@@ -128,6 +128,12 @@
           "default": true,
           "scope": "window",
           "markdownDescription": "提交后自动低频查询评测结果（1 秒、1.5 秒、之后每 2 秒，最多自动查询 60 秒）。关闭后只查询一次，后续由“继续查询”按钮触发。"
+        },
+        "kuaioj.optimize": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "markdownDescription": "提交时是否开启 O2 优化（对应提交接口的 optimize 参数）。关闭后以未优化方式提交。"
         }
       }
     },

@@ -44,7 +44,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration('kuaioj.autoPoll')) {
+      if (event.affectsConfiguration('kuaioj.autoPoll') || event.affectsConfiguration('kuaioj.optimize')) {
         controller.refreshSettings();
       }
       if (event.affectsConfiguration('kuaioj.serverUrl')) {
